@@ -1,6 +1,7 @@
 package com.onus.demotest.feature.skin
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import com.onus.demotest.R
@@ -13,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.onus.demotest.common.LogUtils
 import kotlinx.coroutines.launch
 
 /** Connects UI state to AppCompat. Locale / uiMode changes recreate the resource-backed View. */
@@ -72,10 +74,12 @@ class LocaleSkinDemoActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                Log.d("onuszhao", "lifecycleScope.launch  ${RuntimeException().stackTraceToString()}")
                 // Refresh global settings on resume before collecting retained state.
                 viewModel.syncFromApp(AppCompatDelegate.getApplicationLocales().toLanguageTags())
                 launch { router.current.collect { showPage(it) } }
                 viewModel.state.collect { state ->
+                    Log.d("onuszhao", "state=${state.nightMode} ${state.languageTags}")
                     pages.values.forEach { it.render(state) }
                     // Avoid repeated configuration changes when collecting again after recreation.
                     val locales = LocaleListCompat.forLanguageTags(state.languageTags)
