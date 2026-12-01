@@ -243,8 +243,8 @@ class PasswordWebsiteActivity : AppCompatActivity() {
         }
         status.setText(hintRes)
         webView = object : WebView(this) {
-            // Android 14+ may include even unimportant views in Autofill structures.
-            // The disabled test also withholds virtual HTML fields and rejects filling them.
+            // Android 14+ 可能仍会将标记为不参与自动填充的视图纳入自动填充结构。
+            // 因此，禁用测试还会隐藏网页虚拟输入框信息，并拒绝填充。
             override fun onProvideAutofillVirtualStructure(structure: ViewStructure, flags: Int) {
                 if (autofillEnabled) super.onProvideAutofillVirtualStructure(structure, flags)
             }
