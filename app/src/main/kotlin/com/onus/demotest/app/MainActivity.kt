@@ -42,6 +42,7 @@ import com.onus.demotest.feature.ui.FrameActivity
 import com.onus.demotest.feature.ui.draglist.DragListActivity
 import com.onus.demotest.feature.video.VideoActivity
 import com.onus.demotest.feature.foldable.FoldableDemoActivity
+import com.onus.demotest.feature.accountsync.AccountSyncDemoActivity
 import com.onus.demotest.feature.ad.AdDemoActivity
 import com.onus.demotest.service.EventMessage
 import com.onus.demotest.core.thread.IThreadHandlerFactory
@@ -53,9 +54,9 @@ import com.onus.demotest.common.ui.Toaster
 import java.util.concurrent.ThreadFactory
 
 /**
- * @Author: onuszhao
- * @Date: 2023-06-26 17:38
- * @Description:
+ * 作者： onuszhao
+ * 日期： 2023-06-26 17:38
+ * 说明：
  */
 class MainActivity : AppCompatActivity() {
 
@@ -71,7 +72,6 @@ class MainActivity : AppCompatActivity() {
             setContentView(R.layout.activity_main)
             findViewById<View>(R.id.rootView)?.setPaddingRelative(0, DeviceUtils.getStatusBarHeight(this), 0, 0)
 
-            ActivityStateManager.setCurActivity(this)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 setTheme(R.style.ActivityMain_Light)
             } else {
@@ -80,6 +80,12 @@ class MainActivity : AppCompatActivity() {
 
             initListener()
         }, 100)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从其他演示页面返回时，恢复当前前台页面的引用。
+        ActivityStateManager.setCurActivity(this)
     }
 
     private fun initSplash(){
@@ -171,16 +177,20 @@ class MainActivity : AppCompatActivity() {
                 return@OnCompleteListener
             }
 
-            // Get new FCM registration token
+            // 获取新的 FCM 注册令牌
             val token = task.result
 
-            // Log and toast
+            // 输出日志并显示提示
             Log.d("onuszhao", "addOnCompleteListener token=$token")
             Toast.makeText(baseContext, "token=$token", Toast.LENGTH_SHORT).show()
         })
     }
 
     private fun initListener(){
+
+        findViewById<Button>(R.id.accountSyncDemo).setOnClickListener {
+            startActivity(Intent(this, AccountSyncDemoActivity::class.java))
+        }
 
         findViewById<Button>(R.id.passwordWebsiteDemo).setOnClickListener {
             startActivity(Intent(this, PasswordWebsiteActivity::class.java))

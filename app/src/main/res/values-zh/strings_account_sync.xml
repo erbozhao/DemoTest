@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_sync_title">账号笔记同步 Demo</string>
+    <string name="account_sync_description">系统账号标识笔记归属。SyncAdapter 在笔记库与独立的本机模拟云端库之间复制数据，无需服务器，不进行网络传输。点击笔记可编辑或解决冲突。</string>
+    <string name="account_sync_add">添加账号 / 登录</string>
+    <string name="account_sync_login_again">重新登录</string>
+    <string name="account_sync_enable">开启每小时同步</string>
+    <string name="account_sync_request">立即同步笔记</string>
+    <string name="account_sync_stop">停止自动同步</string>
+    <string name="account_sync_remove">删除账号及本地笔记</string>
+    <string name="account_sync_refresh">刷新</string>
+    <string name="account_sync_create_first">请先添加账号</string>
+    <string name="account_sync_remove_failed">删除账号失败</string>
+    <string name="account_sync_never">尚未同步</string>
+    <string name="account_sync_none">无</string>
+    <string name="account_sync_unsupported">不支持此账号操作</string>
+    <string name="account_sync_login_description">纯本地模拟：账号和密码任意填写非空内容，不校验、不保存真实密码。系统账号和同步回调使用 Android 接口，云端由本机独立数据库模拟。</string>
+    <string name="account_sync_username">测试账号（任意非空内容）</string>
+    <string name="account_sync_password">测试密码（任意非空内容）</string>
+    <string name="account_sync_login">模拟登录</string>
+    <string name="account_sync_credentials_invalid">请输入测试账号和密码</string>
+    <string name="account_sync_working">正在处理…</string>
+    <string name="account_sync_login_required">登录信息缺失或已失效，请重新登录。</string>
+    <string name="account_sync_result">已复制到模拟云端 %1$d 条；云端共 %2$d 条；待上传 %3$d 条；冲突 %4$d 条</string>
+    <string name="account_sync_cancelled">同步已取消，未上传的修改仍保留</string>
+    <string name="account_sync_failed">同步失败：%1$s</string>
+    <string name="account_sync_remove_confirm">删除该系统账号及其本地笔记？本机模拟云端中的笔记会保留，再次使用相同账号模拟登录后可同步下载。</string>
+    <string name="account_sync_note_title">笔记标题</string>
+    <string name="account_sync_note_body">笔记内容</string>
+    <string name="account_sync_new">清空编辑器 / 新建笔记</string>
+    <string name="account_sync_save">保存到本地（尚未上传）</string>
+    <string name="account_sync_note_invalid">标题需为 1–120 字，正文最多 2000 字</string>
+    <string name="account_sync_keep_local">解决选中笔记冲突：保留本地，再同步</string>
+    <string name="account_sync_use_remote">解决选中笔记冲突：采用云端</string>
+    <string name="account_sync_select_note">请先点击一条笔记</string>
+    <string name="account_sync_remote_confirm">使用已下载的云端版本覆盖选中的本地笔记？</string>
+    <string name="account_sync_no_account">暂无账号，请先添加账号再同步笔记。</string>
+    <string name="account_sync_status">账号：%1$s\n待上传：%2$d 条；冲突：%3$d 条\n周期同步：%4$s\n等待执行：%5$s；正在执行：%6$s\n最近尝试：%7$s\n结果：%8$s</string>
+    <string name="account_sync_note_row">%1$s\n%2$s\n云端基线版本：%3$d · %4$s</string>
+    <string name="account_sync_dirty">待上传</string>
+    <string name="account_sync_clean">已同步</string>
+    <string name="account_sync_conflict_row">\n存在冲突，云端内容：\n%1$s\n%2$s</string>
+    <string name="account_sync_edit_cloud">模拟另一端修改选中笔记</string>
+    <string name="account_sync_cloud_edited">模拟云端已修改，请同步以下载数据或查看冲突。</string>
+</resources>

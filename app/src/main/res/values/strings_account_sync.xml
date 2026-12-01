@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_sync_type" translatable="false">com.onus.demotest.accountsync</string>
+    <string name="account_sync_authority" translatable="false">com.onus.demotest.accountsync.provider</string>
+    <string name="account_sync_title">Account notes sync demo</string>
+    <string name="account_sync_description">System accounts own local notes. SyncAdapter copies changes to and from a separate on-device simulated cloud database. No server or network is needed. Tap a note to edit or resolve conflicts.</string>
+    <string name="account_sync_add">Add account / sign in</string>
+    <string name="account_sync_login_again">Sign in again</string>
+    <string name="account_sync_enable">Enable hourly sync</string>
+    <string name="account_sync_request">Sync notes now</string>
+    <string name="account_sync_stop">Stop automatic sync</string>
+    <string name="account_sync_remove">Remove account and local notes</string>
+    <string name="account_sync_refresh">Refresh</string>
+    <string name="account_sync_create_first">Add an account first</string>
+    <string name="account_sync_remove_failed">Failed to remove account</string>
+    <string name="account_sync_never">Not synced yet</string>
+    <string name="account_sync_none">None</string>
+    <string name="account_sync_unsupported">This account operation is not supported</string>
+    <string name="account_sync_login_description">Local simulation only. Enter any non-blank account and password. No real credentials are verified or saved. The system account and sync callbacks use Android APIs; cloud data is simulated on this device.</string>
+    <string name="account_sync_username">Test account (any non-blank text)</string>
+    <string name="account_sync_password">Test password (any non-blank text)</string>
+    <string name="account_sync_login">Simulate sign-in</string>
+    <string name="account_sync_credentials_invalid">Enter a test account and password</string>
+    <string name="account_sync_working">Working…</string>
+    <string name="account_sync_login_required">Session expired or missing. Sign in again.</string>
+    <string name="account_sync_result">Copied to simulated cloud: %1$d; cloud notes: %2$d; pending: %3$d; conflicts: %4$d</string>
+    <string name="account_sync_cancelled">Sync cancelled; unsynced changes are retained</string>
+    <string name="account_sync_failed">Sync failed: %1$s</string>
+    <string name="account_sync_remove_confirm">Remove this system account and its local notes? Simulated cloud notes stay on this device and can be downloaded after signing in with the same account again.</string>
+    <string name="account_sync_note_title">Note title</string>
+    <string name="account_sync_note_body">Note body</string>
+    <string name="account_sync_new">Clear editor / new note</string>
+    <string name="account_sync_save">Save locally (not yet uploaded)</string>
+    <string name="account_sync_note_invalid">Title: 1–120 characters; body: at most 2000</string>
+    <string name="account_sync_keep_local">Resolve selected conflict: keep local, then sync</string>
+    <string name="account_sync_use_remote">Resolve selected conflict: use server version</string>
+    <string name="account_sync_select_note">Tap a note first</string>
+    <string name="account_sync_remote_confirm">Replace the selected local note with the downloaded server version?</string>
+    <string name="account_sync_no_account">No account. Add one to start syncing notes.</string>
+    <string name="account_sync_status">Account: %1$s\nPending changes: %2$d; conflicts: %3$d\nPeriodic sync: %4$s\nPending: %5$s; active: %6$s\nLast attempt: %7$s\nResult: %8$s</string>
+    <string name="account_sync_note_row">%1$s\n%2$s\nServer revision: %3$d · %4$s</string>
+    <string name="account_sync_dirty">Pending upload</string>
+    <string name="account_sync_clean">Synced</string>
+    <string name="account_sync_conflict_row">\nConflict — server version:\n%1$s\n%2$s</string>
+    <string name="account_sync_edit_cloud">Simulate another device editing selected note</string>
+    <string name="account_sync_cloud_edited">Simulated cloud updated. Sync to download or see conflicts.</string>
+</resources>

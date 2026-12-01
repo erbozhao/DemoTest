@@ -53,6 +53,10 @@
     <uses-permission android:name="android.app.role.DIALER" />
 
 
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
+    <uses-permission android:name="android.permission.READ_SYNC_STATS" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -61,6 +65,45 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/ActivityMain">
+        <activity
+            android:name=".feature.accountsync.AccountSyncDemoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/account_sync_title" />
+
+        <activity android:name=".feature.accountsync.AccountLoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:label="@string/account_sync_title" />
+
+        <service
+            android:name=".feature.accountsync.AccountAuthenticatorService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCOUNT_AUTHENTICATOR">
+            <intent-filter>
+                <action android:name="android.accounts.AccountAuthenticator" />
+            </intent-filter>
+            <meta-data android:name="android.accounts.AccountAuthenticator"
+                android:resource="@xml/account_sync_authenticator" />
+        </service>
+
+        <!-- 系统调度笔记同步任务，页面通过 Provider 观察数据与同步结果。 -->
+        <service
+            android:name=".feature.accountsync.AccountSyncService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.content.SyncAdapter" />
+            </intent-filter>
+            <meta-data android:name="android.content.SyncAdapter"
+                android:resource="@xml/account_sync_adapter" />
+        </service>
+
+        <provider
+            android:name=".feature.accountsync.AccountSyncProvider"
+            android:authorities="@string/account_sync_authority"
+            android:exported="false"
+            android:syncable="true" />
+
         <property
             android:name="android.window.PROPERTY_ACTIVITY_EMBEDDING_SPLITS_ENABLED"
             android:value="true" />
@@ -78,7 +121,7 @@
                 android:value="androidx.startup" />
         </provider>
 
-        <!-- Let AppCompat recreate this demo for locale / uiMode changes. -->
+        <!-- 语言或界面模式变化时，由 AppCompat 重建此演示页面。 -->
         <activity
             android:name=".feature.skin.LocaleSkinDemoActivity"
             android:exported="false"
