@@ -6,10 +6,11 @@ import android.accounts.OnAccountsUpdateListener
 import android.content.ContentResolver
 import android.content.ContentValues
 import android.database.ContentObserver
-import android.os.Bundle
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -44,7 +45,10 @@ class AccountSyncDemoActivity : AppCompatActivity() {
     private lateinit var bodyInput: EditText
     private lateinit var status: TextView
     private lateinit var list: LinearLayout
-    private val accountListener = OnAccountsUpdateListener { rebuildAccounts() }
+    private val accountListener = OnAccountsUpdateListener {
+        Log.d("onuszhao", "OnAccountsUpdateListener  isDestroyed=$isDestroyed")
+        if (!isDestroyed) handleAccountsChanged()
+    }
     private val dataObserver = object : ContentObserver(handler) {
         override fun onChange(selfChange: Boolean) { refresh() }
     }
@@ -159,6 +163,7 @@ class AccountSyncDemoActivity : AppCompatActivity() {
                 }
             }
         }
+        AccountManager.get(this).addOnAccountsUpdatedListener(accountListener, handler, true)
     }
 
     private fun current() = checkNotNull(AccountSyncConfig.selected(this)) { getString(R.string.account_sync_create_first) }
@@ -182,7 +187,15 @@ class AccountSyncDemoActivity : AppCompatActivity() {
     private fun error(e: Exception) {
         if (!isDestroyed && resumed) Toast.makeText(this, e.message ?: e.javaClass.simpleName, Toast.LENGTH_LONG).show()
     }
+    private fun handleAccountsChanged() {
+        // 系统设置中删除账号时页面已暂停，仍需清理本地数据。
+        execute { contentResolver.call(AccountSyncProvider.root(applicationContext), "prune_accounts", null, null) }
+        rebuildAccounts()
+    }
     private fun rebuildAccounts() {
+        val existAccounts = AccountSyncConfig.accounts(this)
+        Log.d("onuszhao", "rebuildAccounts  size=${existAccounts.size}}  ${existAccounts.map { "${it.name}_${it.type}"}}")
+
         if (!resumed || !::spinner.isInitialized) return
         val newAccounts = AccountSyncConfig.accounts(this)
         val selected = AccountSyncConfig.selected(this)
@@ -193,7 +206,6 @@ class AccountSyncDemoActivity : AppCompatActivity() {
         val index = accounts.indexOf(selected)
         if (index >= 0 && spinner.selectedItemPosition != index) spinner.setSelection(index)
         if (selected == null) clearEditor()
-        execute { contentResolver.call(AccountSyncProvider.root(applicationContext), "prune_accounts", null, null) }
         refresh()
     }
     private fun refresh() {
@@ -242,20 +254,19 @@ class AccountSyncDemoActivity : AppCompatActivity() {
         super.onResume(); resumed = true
         ActivityStateManager.setCurActivity(this)
         contentResolver.registerContentObserver(AccountSyncProvider.root(this), true, dataObserver)
-        AccountManager.get(this).addOnAccountsUpdatedListener(accountListener, handler, true)
         syncObserver = ContentResolver.addStatusChangeListener(ContentResolver.SYNC_OBSERVER_TYPE_SETTINGS or
             ContentResolver.SYNC_OBSERVER_TYPE_PENDING or ContentResolver.SYNC_OBSERVER_TYPE_ACTIVE) { handler.post { refresh() } }
-        rebuildAccounts()
+        handleAccountsChanged()
     }
     override fun onPause() {
         resumed = false
         contentResolver.unregisterContentObserver(dataObserver)
-        AccountManager.get(this).removeOnAccountsUpdatedListener(accountListener)
         syncObserver?.let { ContentResolver.removeStatusChangeListener(it) }; syncObserver = null
-        handler.removeCallbacksAndMessages(null)
         super.onPause()
     }
     override fun onDestroy() {
+        AccountManager.get(this).removeOnAccountsUpdatedListener(accountListener)
+        handler.removeCallbacksAndMessages(null)
         worker.shutdown()
         if (ActivityStateManager.getCurActivity() === this) ActivityStateManager.release()
         super.onDestroy()

@@ -98,6 +98,14 @@
                 android:resource="@xml/account_sync_adapter" />
         </service>
 
+        <receiver
+            android:name=".feature.accountsync.AccountRemovedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accounts.action.ACCOUNT_REMOVED" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name=".feature.accountsync.AccountSyncProvider"
             android:authorities="@string/account_sync_authority"
